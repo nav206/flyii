@@ -34,25 +34,35 @@ The names are puns; the behaviour is grounded in the real aircraft they are base
 
 ## Controls
 
-Keyboard only. *(Proposed layout; it may change as the game is built.)*
+Keyboard only.
 
 | Key | Action |
 |---|---|
 | **W / S** | Pitch down / up |
 | **A / D** | Roll left / right |
 | **Q / E** | Rudder (and nosewheel steering while taxiing) |
-| **Shift / Ctrl** | Throttle up / down |
-| **F / V** | Flaps one notch down / up |
+| **+ / −** | Throttle up / down (main keys or number pad) |
+| **V / C** | Flaps one notch down / up |
 | **G** | Landing gear up / down |
-| **B** | Brakes (hold) · parking brake (tap) |
-| **R** | Reverse thrust |
-| **Z** | Autopilot on / off |
-| **T** | Time warp (cruise only) |
+| **Tab** | Switch camera: chase / cockpit |
+| **P** | Pause |
+| **Enter** | Restart |
+
+Coming in later steps: brakes, reverse thrust, autopilot and time warp.
+
+### How the AireTruck420 flies
+
+Like the real Airbus, it is fly-by-wire. The keys don't move the control surfaces directly; a computer interprets them:
+
+- **Pitch keys** ask for a gentle climb or descent. Let go, and the aircraft holds its flight path, trimming itself.
+- **Roll keys** ask for a roll rate of up to 15°/s. Let go, and it holds the bank angle. Past 33° it rolls back to 33° on its own, and it will never bank past 67°.
+- **Protections** stop you from stalling, pitching above 30° or below 15° nose down, or overspeeding. Hold full back stick at low speed and it settles just short of the stall instead of falling out of the sky.
 
 ## Features (roadmap)
 
 - [x] Project skeleton: a 3D globe with sun, stars and atmosphere
-- [ ] **Flight model:** lift, drag, thrust and weight from each aircraft's real-world figures
+- [x] **Flight model:** lift, drag, thrust and weight from the aircraft's real-world figures, with Airbus-style fly-by-wire and protections
+- [x] **Free flight over San Francisco Bay:** chase and cockpit cameras, live flight instruments and warnings
 - [ ] **Ground handling:** taxi, brakes, steering, takeoff from SFO
 - [ ] **Two aircraft** with real differences in weight, thrust, engine count, flaps and protections
 - [ ] **Landing at Kathmandu:** real terrain, the approach path, and a landing score
